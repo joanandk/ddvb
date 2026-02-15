@@ -1,0 +1,8 @@
+--- a/Makefile	2024-12-25 09:39:02.000000000 +0100
++++ b/Makefile	2024-12-25 09:41:18.000000000 +0100
+@@ -1,4 +1,4 @@
+-kernelver ?= $(shell uname -r)
++kernelver ?= $(shell ls -ahl /usr/src/linux | cut -d/ -f4 | cut -d- --fields=3,4,5)
+ MDIR	?=
+ KDIR	?= /lib/modules/$(kernelver)/build
+ PWD	:= $(shell pwd)
